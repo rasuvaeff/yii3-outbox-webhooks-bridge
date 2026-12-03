@@ -19,12 +19,14 @@
 
 - PHP 8.3–8.6
 - `rasuvaeff/yii3-outbox` ^1.0
-- `rasuvaeff/yii3-webhooks` ^1.0 || ^2.0 — предпочитайте 2.x: там
-  length-prefixed формат подписи и SSRF-защищённый `WebhookEndpoint`
+- `rasuvaeff/yii3-webhooks` ^1.0 || ^2.0 || ^3.0 — предпочитайте 3.x: 2.x
+  принёс length-prefixed формат подписи и SSRF-защищённый `WebhookEndpoint`
   (креды в URL и приватные/loopback-хосты отвергаются, кроме случая
-  `allowPrivateNetwork: true`). Bridge потребляет один и тот же API на обеих
+  `allowPrivateNetwork: true`), а 3.x защищает захваченные доставки от
+  worker-а, у которого истёк lease. Bridge потребляет один и тот же API на всех
   линиях; 2.x лишь отвергает URL, которые раньше принимались — на конструкции,
-  в вашем собственном конфигурационном коде.
+  в вашем собственном конфигурационном коде, а 3.x не меняет ничего из того,
+  что вызывает bridge (он сохраняет новые, незахваченные доставки).
 - Реализация `WebhookDispatcher` (например, PSR-18-адаптер в вашем приложении)
 - Реализация `WebhookDeliveryStorage` (например, `yii3-webhooks-db`)
 
