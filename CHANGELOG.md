@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.2 — 2026-12-03
+
+- **Changed:** `rasuvaeff/yii3-webhooks` constraint widened to `^1.0 || ^2.0 || ^3.0`. 3.0 fences claimed deliveries (rasuvaeff/yii3-webhooks#38); the bridge only saves new, unclaimed deliveries, so nothing it calls changes.
+
 ## 1.2.1 — 2026-11-22
 
 - Mutation testing now counts code the tests execute but do not name in `#[Covers]` (`infection --with-uncovered`); the `PublicVisibility` mutator is off and default values in parameter lists are ignored. No `src/` changes.

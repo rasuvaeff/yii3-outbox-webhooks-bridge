@@ -16,12 +16,14 @@ Bridges `yii3-outbox` and `yii3-webhooks` for durable at-least-once webhook deli
 
 - PHP 8.3–8.6
 - `rasuvaeff/yii3-outbox` ^1.0
-- `rasuvaeff/yii3-webhooks` ^1.0 || ^2.0 — prefer 2.x: it carries the
+- `rasuvaeff/yii3-webhooks` ^1.0 || ^2.0 || ^3.0 — prefer 3.x: 2.x brought the
   length-prefixed signature format and the SSRF-hardened `WebhookEndpoint`
   (credentials in the URL, private/loopback hosts rejected unless
-  `allowPrivateNetwork: true`). The bridge consumes the same API on both lines;
+  `allowPrivateNetwork: true`), and 3.x fences claimed deliveries against a
+  worker whose lease overran. The bridge consumes the same API on every line;
   2.x only rejects endpoint URLs it used to accept, at construction time in
-  your own configuration code.
+  your own configuration code, and 3.x changes nothing the bridge calls (it
+  saves new, unclaimed deliveries).
 - A `WebhookDispatcher` implementation (e.g. a PSR-18-based adapter in your app)
 - A `WebhookDeliveryStorage` implementation (e.g. `yii3-webhooks-db`)
 
