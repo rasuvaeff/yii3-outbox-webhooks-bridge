@@ -3,6 +3,7 @@
     "description": "Bridge between yii3-outbox and yii3-webhooks for durable at-least-once webhook delivery",
     "license": "BSD-3-Clause",
     "type": "library",
+    "abandoned": "rasuvaeff/outbox-webhooks-bridge",
     "keywords": [
         "yii3",
         "outbox",
