@@ -8,6 +8,11 @@
 [![License](https://img.shields.io/badge/license-BSD--3--Clause-blue.svg)](LICENSE.md)
 [Русская версия](README.ru.md)
 
+> **This package is frozen.** It is marked abandoned in favour of
+> [`rasuvaeff/outbox-webhooks-bridge`](https://packagist.org/packages/rasuvaeff/outbox-webhooks-bridge): the same
+> code under a framework-agnostic name, where development continues. See the
+> `UPGRADE.md` of the new package for the steps.
+
 Bridges `yii3-outbox` and `yii3-webhooks` for durable at-least-once webhook delivery. Each outbox message is converted to a `WebhookEvent` and dispatched to configured endpoints via an injected `WebhookDispatcher`.
 
 > Using an AI coding assistant? [llms.txt](llms.txt) has a compact API reference designed for LLMs.

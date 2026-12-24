@@ -8,6 +8,11 @@
 [![License](https://img.shields.io/badge/license-BSD--3--Clause-blue.svg)](LICENSE.md)
 [English version](README.md)
 
+> **Пакет заморожен.** Он помечен abandoned в пользу
+> [`rasuvaeff/outbox-webhooks-bridge`](https://packagist.org/packages/rasuvaeff/outbox-webhooks-bridge): тот же
+> код под именем без привязки к фреймворку, развитие идёт там. Шаги перехода —
+> в `UPGRADE.md` нового пакета.
+
 Связывает `yii3-outbox` и `yii3-webhooks` для надёжной доставки webhook-ов с
 семантикой at-least-once. Каждое outbox-сообщение преобразуется в
 `WebhookEvent` и отправляется на настроенные эндпоинты через инжектируемый
